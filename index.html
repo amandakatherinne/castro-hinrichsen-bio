@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- Google Tag Manager -->
+<!-- TODO(Amanda): troque GTM-XXXXXXX pelo container ID real antes de publicar -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+  var f=d.getElementsByTagName(s)[0], j=d.createElement(s), dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');
+</script>
+<!-- End Google Tag Manager -->
+
+<!-- Meta Pixel -->
+<!-- TODO(Amanda): troque META_PIXEL_ID pelo ID real do pixel antes de publicar -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'META_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=META_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+
+<title>Castro &amp; Hinrichsen Advogados | Recife</title>
+<meta name="description" content="Castro & Hinrichsen Advogados Associados. Direito previdenciário e da saúde em Recife. Fale no WhatsApp, veja avaliações e conheça o site.">
+<meta name="theme-color" content="#0A121C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Castro & Hinrichsen Advogados | Recife">
+<meta property="og:description" content="Atendimento especializado para quem teve INSS ou plano de saúde negado, cortado ou atrasado.">
+<meta property="og:image" content="socios.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0A121C;
+    --navy-2: #0D1620;
+    --navy-3: #111C29;
+    --gold: #C9A24B;
+    --gold-focus: #E0BD6B;
+    --gold-soft: rgba(201,162,75,0.4);
+    --gold-dim: rgba(201,162,75,0.55);
+    --text: #EFE9DC;
+    --text-soft: #DAD4C6;
+    --text-muted: #96907F;
+    --hairline: rgba(255,255,255,0.09);
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 44px;
+    --space-section: 64px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  html,body{
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a{ -webkit-tap-highlight-color: transparent; }
+  img{ max-width:100%; }
+
+  /* ---------- Hero (full-bleed, no rounding — photography leads) ---------- */
+  /* Aspect ratio matches the source photo (1000x562) exactly, so both
+     sócios stay fully in frame — cropping here previously cut off the left
+     sócio's shoulder. A vignette + quicker bottom fade give it a more
+     editorial, "still photograph" feel without touching the crop itself. */
+  .hero{
+    position:relative;
+    width:100%;
+    aspect-ratio: 1000 / 562;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position: 50% 50%;
+    display:block;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(130% 100% at 50% 42%, rgba(10,18,28,0) 55%, rgba(10,18,28,0.4) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    height:32%;
+    background: linear-gradient(180deg, rgba(10,18,28,0) 0%, rgba(10,18,28,0.68) 55%, var(--navy) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+
+  .icon-btn{
+    position:absolute;
+    top: calc(var(--space-lg) + env(safe-area-inset-top, 0px));
+    right: var(--space-lg);
+    width:44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(10,18,28,0.5);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(239,233,220,0.2);
+    border-radius: 9999px;
+    color: var(--text);
+    transition: transform .3s cubic-bezier(.65,0,.35,1), background .3s ease;
+    z-index:3;
+  }
+  .icon-btn svg{ width:18px; height:18px; }
+  .icon-btn:hover{ background: rgba(10,18,28,0.68); }
+  .icon-btn:active{ transform: scale(0.9); }
+  .icon-btn:focus-visible{ outline: 2px solid var(--gold-focus); outline-offset:2px; }
+
+  /* ---------- Content (solid navy — chrome recedes) ---------- */
+  .content{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-lg) var(--space-section);
+  }
+  @media (max-width:374px){ .content{ padding-top: var(--space-xl); } }
+
+  /* Gentle entrance — pure CSS, no layout shift if unsupported */
+  @supports (transition-behavior: allow-discrete){
+    .content > *{ transition: opacity .5s ease, translate .5s cubic-bezier(.25,1,.5,1); }
+    @starting-style{ .content > *{ opacity:0; translate: 0 10px; } }
+  }
+
+  .logo-crop{
+    width: 172px;
+    height: 42.4px;
+    overflow:hidden;
+    position:relative;
+    margin-bottom: var(--space-xl);
+  }
+  .logo-crop img{
+    position:absolute;
+    top: -93.6px;
+    left: -28.7px;
+    width: 229.6px;
+    height: 229.6px;
+    max-width:none;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(23px, calc(14px + 2.5vw), 26px);
+    letter-spacing: -0.2px;
+    line-height:1.4;
+    text-align:center;
+    color: var(--text);
+    margin-bottom: var(--space-sm);
+    max-width: 300px;
+    text-wrap: balance;
+  }
+  .subtitle{
+    text-align:center;
+    color: var(--text-soft);
+    font-size: clamp(13.5px, calc(9px + 1.25vw), 15px);
+    line-height:1.7;
+    font-weight: 400;
+    margin-bottom: var(--space-lg);
+    max-width: 290px;
+    text-wrap: balance;
+  }
+
+  /* ---------- Trust strip — proof placed right before the ask ---------- */
+  .trust-strip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    margin-bottom: var(--space-lg);
+    font-size:11.5px;
+    color: var(--text-muted);
+  }
+  .trust-strip .stars-inline{
+    color: var(--gold-dim);
+    font-size:11px;
+    letter-spacing:2px;
+  }
+
+  /* ---------- Buttons — single accent, pill grammar, dynamic press/shine/ripple ---------- */
+  .cta-primary{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    text-decoration:none;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.1px;
+    padding: 17px 20px;
+    border-radius: 9999px;
+    margin-bottom: var(--space-sm);
+    transition: transform .25s cubic-bezier(.65,0,.35,1), box-shadow .3s ease, background .3s ease;
+  }
+  .cta-primary > *{ position:relative; z-index:2; }
+  .cta-primary .cta-sub{
+    font-size:10px;
+    font-weight:500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity:0.62;
+    margin-top:3px;
+  }
+  .cta-primary::before{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:35%; height:100%;
+    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform: skewX(-18deg);
+    transition: left .7s cubic-bezier(.4,0,.2,1);
+    z-index:1;
+  }
+  .cta-primary:hover{ background: #D6B266; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,162,75,0.28); }
+  .cta-primary:hover::before{ left:130%; }
+  .cta-primary:active{ transform: scale(0.95); }
+  .cta-primary:focus-visible{ outline: 2px solid var(--gold-focus); outline-offset:3px; }
+
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    width:100%;
+  }
+  .link-btn{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    gap: var(--space-sm);
+    width:100%;
+    text-decoration:none;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    color: var(--text);
+    font-weight:500;
+    font-size: 13.5px;
+    padding: 14px 18px;
+    border-radius: 9999px;
+    transition: border-color .3s ease, background .3s ease, transform .25s cubic-bezier(.65,0,.35,1), box-shadow .3s ease;
+  }
+  .link-btn > *{ position:relative; z-index:2; }
+  .link-btn::before{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:35%; height:100%;
+    background: linear-gradient(115deg, transparent, rgba(201,162,75,0.3), transparent);
+    transform: skewX(-18deg);
+    transition: left .7s cubic-bezier(.4,0,.2,1);
+    z-index:1;
+  }
+  .link-btn svg{ width:17px; height:17px; flex-shrink:0; color: var(--gold); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .link-btn .label{ flex:1; transition: transform .3s cubic-bezier(.65,0,.35,1); }
+  .link-btn .arrow{
+    color: var(--gold);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .3s ease, transform .3s cubic-bezier(.65,0,.35,1);
+    font-size: 13px;
+  }
+  .link-btn:hover{
+    border-color: var(--gold-soft);
+    background: rgba(201,162,75,0.06);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  }
+  .link-btn:hover::before{ left:130%; }
+  .link-btn:hover svg{ transform: scale(1.15) rotate(-6deg); }
+  .link-btn:hover .label{ transform: translateX(-2px); }
+  .link-btn:hover .arrow{ opacity: 1; transform: translateX(0); }
+  .link-btn:active{ transform: scale(0.95); }
+  .link-btn:focus-visible{ outline: 2px solid var(--gold-focus); outline-offset:2px; }
+
+  /* ---------- Click ripple (shared by both button types) ---------- */
+  .ripple{
+    position:absolute;
+    border-radius:50%;
+    background: rgba(255,255,255,0.35);
+    transform: scale(0);
+    opacity:1;
+    pointer-events:none;
+    z-index:1;
+    animation: ripple-expand .6s ease-out forwards;
+  }
+  @keyframes ripple-expand{
+    to{ transform: scale(1); opacity:0; }
+  }
+
+  /* ---------- Reviews — auto-scrolling marquee, real Google reviews ---------- */
+  .reviews-section{
+    width:100%;
+    margin: var(--space-lg) 0 var(--space-xl);
+  }
+  .reviews-head{
+    display:grid;
+    grid-template-columns: 30px 1fr 30px;
+    align-items:center;
+    margin-bottom: var(--space-md);
+  }
+  .reviews-head-text{ grid-column:2; text-align:center; }
+  .reviews-head .stars{
+    color: var(--gold);
+    font-size:14px;
+    letter-spacing:3px;
+    margin-bottom:6px;
+  }
+  .reviews-head p{
+    font-size:10.5px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color: var(--text-muted);
+    font-weight:500;
+  }
+  .reviews-toggle{
+    grid-column:3;
+    justify-self:end;
+    width:30px; height:30px;
+    display:flex; align-items:center; justify-content:center;
+    background:transparent;
+    border:1px solid var(--hairline);
+    border-radius:9999px;
+    color: var(--gold-dim);
+    transition: border-color .3s ease, color .3s ease, transform .2s ease;
+  }
+  .reviews-toggle svg{ width:13px; height:13px; }
+  .reviews-toggle:hover{ border-color: var(--gold-soft); color: var(--gold); }
+  .reviews-toggle:active{ transform: scale(0.9); }
+  .reviews-toggle:focus-visible{ outline: 2px solid var(--gold-focus); outline-offset:2px; }
+  .reviews-track-wrap{
+    width:100vw;
+    margin-left: calc(50% - 50vw);
+    overflow:hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .reviews-track{
+    display:flex;
+    align-items: stretch;
+    gap: var(--space-md);
+    width: max-content;
+    padding: 4px var(--space-lg);
+    animation: scroll-reviews 42s linear infinite;
+  }
+  .reviews-track-wrap:hover .reviews-track{ animation-play-state: paused; }
+  @keyframes scroll-reviews{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+  .review-card{
+    flex: 0 0 248px;
+    display:flex;
+    flex-direction:column;
+    background: var(--navy-3);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: var(--space-md) var(--space-lg);
+  }
+  .review-card .stars{
+    color: var(--gold);
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom: var(--space-xs);
+  }
+  .review-card p{
+    font-size:12px;
+    line-height:1.6;
+    color: var(--text-soft);
+    font-weight:400;
+    margin-bottom: var(--space-md);
+    flex:1;
+    text-wrap: pretty;
+  }
+  .review-card .reviewer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .review-card .avatar{
+    width:30px; height:30px;
+    flex-shrink:0;
+    border-radius:50%;
+    background: rgba(201,162,75,0.16);
+    border: 1px solid var(--gold-soft);
+    color: var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600;
+    font-size:11.5px;
+  }
+  .review-card .name{
+    font-size:12px;
+    font-weight:600;
+    color: var(--text);
+  }
+
+  footer{
+    margin-top: var(--space-xl);
+    text-align:center;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    opacity:0.85;
+  }
+  footer a{ color: var(--gold); text-decoration:none; position:relative; }
+  footer a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0%; height:1px;
+    background: var(--gold);
+    transition: width .3s ease;
+  }
+  footer a:hover::after{ width:100%; }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;
+    top: calc(var(--space-lg) + env(safe-area-inset-top, 0px) + 56px);
+    left:50%;
+    transform: translate(-50%, -10px);
+    background: var(--navy-2);
+    border: 1px solid var(--hairline);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight:500;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 20;
+  }
+  .toast.visible{ opacity:1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+    .reviews-track{ animation: none !important; }
+    .reviews-track-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .review-card[aria-hidden="true"]{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <!-- TODO(Amanda): troque GTM-XXXXXXX pelo container ID real antes de publicar -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="hero">
+    <img src="socios.jpg" width="1000" height="562" alt="Sócios Castro & Hinrichsen Advogados Associados" fetchpriority="high">
+    <button class="icon-btn" id="shareBtn" type="button" aria-label="Copiar link desta página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+  </div>
+
+  <main class="content">
+    <div class="logo-crop">
+      <img src="logo.png" width="1080" height="1080" alt="Castro & Hinrichsen Advogados Associados" decoding="async">
+    </div>
+
+    <h1>Seu benefício negado tem solução.</h1>
+    <p class="subtitle">Atendimento especializado em negativas de cobertura, reajustes abusivos de planos de saúde e benefícios previdenciários.</p>
+
+    <div class="trust-strip">
+      <span class="stars-inline">★★★★★</span>
+      <span>5,0 · avaliações reais no Google</span>
+    </div>
+
+    <a
+      class="cta-primary"
+      data-track-label="whatsapp_fale_conosco"
+      href="https://wa.me/5581996731949?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Fale conosco</span>
+      <span class="cta-sub">Atendimento via WhatsApp</span>
+    </a>
+
+    <div class="links">
+      <a class="link-btn" data-track-label="avaliacoes_google" href="https://g.page/r/CQJs1MP0IruEEBM/review" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="label">Avalie sua experiência conosco.</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="link-btn" data-track-label="site_institucional" href="https://www.chadv.com.br/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="label">Conheça nosso site</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+
+    <section class="reviews-section" aria-label="Avaliações de clientes no Google">
+      <div class="reviews-head">
+        <div class="reviews-head-text">
+          <div class="stars">★★★★★</div>
+          <p>O que dizem nossos clientes</p>
+        </div>
+        <button class="reviews-toggle" id="reviewsToggle" type="button" aria-pressed="false" aria-label="Pausar rolagem automática das avaliações">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+          <svg class="icon-play" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+      </div>
+      <div class="reviews-track-wrap">
+        <div class="reviews-track" role="list">
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>Advogados extremamente competentes, experientes e responsáveis com os clientes. Estou muito satisfeita com a nossa escolha. Ótima indicação!</p>
+            <div class="reviewer"><span class="avatar">DL</span><span class="name">Dulcelobo Projetos e Produções</span></div>
+          </div>
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>Escritório super comprometido. Atendimento impecável e atencioso, satisfazendo a pretensão do cliente. Somos clientes há algum tempo e estamos super satisfeitos! Recomendo!!!</p>
+            <div class="reviewer"><span class="avatar">LP</span><span class="name">Lorena Paz</span></div>
+          </div>
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>Minha experiência com a Castro &amp; Hinrichsen foi e está sendo uma das melhores experiências com referência área jurídica. Principalmente pela competência profissional e trato pessoal do Dr. Igor.</p>
+            <div class="reviewer"><span class="avatar">RC</span><span class="name">Ricardo da Silva Carvalho</span></div>
+          </div>
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>Gostaria de registrar meu agradecimento pelo excelente trabalho realizado com competência, seriedade e compromisso, transmitindo segurança do início ao fim.</p>
+            <div class="reviewer"><span class="avatar">EO</span><span class="name">Epitácio Oliveira</span></div>
+          </div>
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>A minha experiência com o escritório foi muito boa! Muita eficiência e agilidade no acompanhamento do processo. Recomendo muito!</p>
+            <div class="reviewer"><span class="avatar">RC</span><span class="name">Rodrigo Castro</span></div>
+          </div>
+          <div class="review-card" role="listitem">
+            <div class="stars">★★★★★</div>
+            <p>Contratei o escritório por indicação de um familiar e estou bastante impressionado com a assistência e o conhecimento dos Advogados. Excelente consultoria jurídica!</p>
+            <div class="reviewer"><span class="avatar">FM</span><span class="name">Felipe Monteiro</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>Advogados extremamente competentes, experientes e responsáveis com os clientes. Estou muito satisfeita com a nossa escolha. Ótima indicação!</p>
+            <div class="reviewer"><span class="avatar">DL</span><span class="name">Dulcelobo Projetos e Produções</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>Escritório super comprometido. Atendimento impecável e atencioso, satisfazendo a pretensão do cliente. Somos clientes há algum tempo e estamos super satisfeitos! Recomendo!!!</p>
+            <div class="reviewer"><span class="avatar">LP</span><span class="name">Lorena Paz</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>Minha experiência com a Castro &amp; Hinrichsen foi e está sendo uma das melhores experiências com referência área jurídica. Principalmente pela competência profissional e trato pessoal do Dr. Igor.</p>
+            <div class="reviewer"><span class="avatar">RC</span><span class="name">Ricardo da Silva Carvalho</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>Gostaria de registrar meu agradecimento pelo excelente trabalho realizado com competência, seriedade e compromisso, transmitindo segurança do início ao fim.</p>
+            <div class="reviewer"><span class="avatar">EO</span><span class="name">Epitácio Oliveira</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>A minha experiência com o escritório foi muito boa! Muita eficiência e agilidade no acompanhamento do processo. Recomendo muito!</p>
+            <div class="reviewer"><span class="avatar">RC</span><span class="name">Rodrigo Castro</span></div>
+          </div>
+          <div class="review-card" role="listitem" aria-hidden="true">
+            <div class="stars">★★★★★</div>
+            <p>Contratei o escritório por indicação de um familiar e estou bastante impressionado com a assistência e o conhecimento dos Advogados. Excelente consultoria jurídica!</p>
+            <div class="reviewer"><span class="avatar">FM</span><span class="name">Felipe Monteiro</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 CH Advocacia &mdash; <a href="https://www.instagram.com/castrohinrichsen" target="_blank" rel="noopener noreferrer">@castrohinrichsen</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Link copiado!</div>
+
+  <script>
+    (function(){
+      window.dataLayer = window.dataLayer || [];
+      function trackEvent(name, params){
+        window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      }
+
+      // ---- UTM capture + attribution passthrough ----
+      function parseQuery(str){
+        var params = {};
+        var search = str.indexOf('?') > -1 ? str.slice(str.indexOf('?') + 1) : '';
+        if (!search) return params;
+        search.split('&').forEach(function(pair){
+          if (!pair) return;
+          var idx = pair.indexOf('=');
+          var key = decodeURIComponent(idx > -1 ? pair.slice(0, idx) : pair);
+          var val = decodeURIComponent((idx > -1 ? pair.slice(idx + 1) : '').replace(/\+/g, ' '));
+          params[key] = val;
+        });
+        return params;
+      }
+      var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
+      var incoming = parseQuery(window.location.search);
+      var utm = {};
+      UTM_KEYS.forEach(function(k){ if (incoming[k]) utm[k] = incoming[k]; });
+      if (Object.keys(utm).length){
+        try { sessionStorage.setItem('ch_utm', JSON.stringify(utm)); } catch(e){}
+      } else {
+        try {
+          var stored = sessionStorage.getItem('ch_utm');
+          if (stored) utm = JSON.parse(stored);
+        } catch(e){}
+      }
+      // Fallback attribution so downstream analytics always knows this traffic
+      // came from the Instagram bio link, even if the bio link itself has no UTMs.
+      var attribution = Object.assign({
+        utm_source: 'instagram',
+        utm_medium: 'bio_link',
+        utm_campaign: 'link_in_bio'
+      }, utm);
+      trackEvent('utm_ready', { utm: attribution });
+
+      // Forward attribution onto the outbound site link so chadv.com.br keeps the chain.
+      var siteLink = document.querySelector('[data-track-label="site_institucional"]');
+      if (siteLink){
+        try {
+          var siteUrl = new URL(siteLink.href);
+          Object.keys(attribution).forEach(function(k){ siteUrl.searchParams.set(k, attribution[k]); });
+          siteLink.href = siteUrl.toString();
+        } catch(e){}
+      }
+
+      // ---- Click tracking (CTA + secondary links) ----
+      document.querySelectorAll('[data-track-label]').forEach(function(el){
+        el.addEventListener('click', function(){
+          trackEvent('cta_click', {
+            cta_label: el.dataset.trackLabel,
+            cta_url: el.href,
+            cta_type: el.classList.contains('cta-primary') ? 'primary' : 'secondary'
+          });
+          if (el.dataset.trackLabel === 'whatsapp_fale_conosco' && typeof fbq === 'function'){
+            fbq('track', 'Contact');
+          }
+        });
+      });
+
+      // ---- Scroll depth ----
+      var scrollThresholds = [25, 50, 75, 100];
+      var scrollFired = {};
+      function checkScrollDepth(){
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight <= 0) return;
+        var pct = Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+        scrollThresholds.forEach(function(t){
+          if (pct >= t && !scrollFired[t]){
+            scrollFired[t] = true;
+            trackEvent('scroll_depth', { percent: t });
+          }
+        });
+      }
+      var scrollTimer;
+      window.addEventListener('scroll', function(){
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(checkScrollDepth, 250);
+      }, { passive: true });
+
+      // ---- Reviews carousel visibility (engagement signal) ----
+      var reviewsSection = document.querySelector('.reviews-section');
+      if (reviewsSection && 'IntersectionObserver' in window){
+        var ioReviews = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting){
+              trackEvent('reviews_viewed');
+              ioReviews.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        ioReviews.observe(reviewsSection);
+      }
+
+      function addRipple(e, el){
+        var rect = el.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.6;
+        var x = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+        var y = (e.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', function(){ ripple.remove(); });
+      }
+      document.querySelectorAll('.cta-primary, .link-btn').forEach(function(el){
+        el.addEventListener('pointerdown', function(e){ addRipple(e, el); });
+      });
+
+      // ---- Reviews marquee: touch-hold pause + persistent accessible toggle ----
+      var reviewsTrack = document.querySelector('.reviews-track');
+      if (reviewsTrack){
+        reviewsTrack.parentElement.addEventListener('pointerdown', function(){
+          reviewsTrack.style.animationPlayState = 'paused';
+        });
+        reviewsTrack.parentElement.addEventListener('pointerup', function(){
+          if (!reviewsToggle || reviewsToggle.getAttribute('aria-pressed') !== 'true'){
+            reviewsTrack.style.animationPlayState = 'running';
+          }
+        });
+      }
+      var reviewsToggle = document.getElementById('reviewsToggle');
+      if (reviewsToggle && reviewsTrack){
+        reviewsToggle.addEventListener('click', function(){
+          var paused = reviewsToggle.getAttribute('aria-pressed') === 'true';
+          paused = !paused;
+          reviewsTrack.style.animationPlayState = paused ? 'paused' : 'running';
+          reviewsToggle.setAttribute('aria-pressed', String(paused));
+          reviewsToggle.setAttribute('aria-label', paused ? 'Retomar rolagem automática das avaliações' : 'Pausar rolagem automática das avaliações');
+          reviewsToggle.querySelector('.icon-pause').hidden = paused;
+          reviewsToggle.querySelector('.icon-play').hidden = !paused;
+          trackEvent('reviews_toggle', { paused: paused });
+        });
+      }
+
+      var shareBtn = document.getElementById('shareBtn');
+      var toast = document.getElementById('toast');
+      var toastTimer;
+      if (shareBtn){
+        shareBtn.addEventListener('click', function(){
+          trackEvent('cta_click', { cta_label: 'compartilhar_link', cta_type: 'share' });
+          var url = window.location.href;
+          var showToast = function(){
+            clearTimeout(toastTimer);
+            toast.classList.add('visible');
+            toastTimer = setTimeout(function(){ toast.classList.remove('visible'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url).then(showToast).catch(showToast);
+          } else if (navigator.share){
+            navigator.share({ url: url, title: document.title }).catch(function(){});
+          } else {
+            showToast();
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
